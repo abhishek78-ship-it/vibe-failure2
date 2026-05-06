@@ -1,0 +1,22 @@
+{
+  "name": "Chunav Mitra AI — Indian Election Guide",
+  "short_name": "Chunav Mitra",
+  "description": "Your AI-powered guide to understanding Indian elections. Har Vote Maayne Rakhta Hai!",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f0f4ff",
+  "theme_color": "#000080",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

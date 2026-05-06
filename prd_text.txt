@@ -1,0 +1,419 @@
+🇮🇳  Chunav Mitra AI
+Product Requirements Document — Interactive Indian Election Process Assistant
+Nyaya  |  Justice
+Satyamev Jayate
+Samriddhi  |  Progress
+Field
+Detail
+Owner
+Document Version
+v1.0  (Initial Release)
+Product Manager
+Status
+Draft — Under Stakeholder Review
+PM + ECI Content Team
+Date
+May 2026
+All Stakeholders
+Scope
+Indian General & State Elections (Lok Sabha, Vidhan Sabha)
+Cross-functional team
+Languages
+English (v1); Hindi, Tamil, Telugu, Bengali planned (v2)
+Localisation Lead
+Regulatory Alignment
+Election Commission of India (ECI), RPA 1951, RP Act 1950
+Legal / Compliance
+1.  Executive Summary
+Chunav Mitra AI ("Election Friend AI") is a Claude-powered conversational assistant that helps Indian citizens understand the complex, multi-phase electoral process — from voter registration on Electoral Rolls, through the Model Code of Conduct, multi-phase polling, EVM/VVPAT use, result counting, and parliamentary formation.
+MISSION
+Empower every Indian voter — regardless of literacy level, region, or language — with accurate, neutral, and interactive knowledge of how India's democratic process works.
+India conducts the world's largest democratic exercise. With 970+ million eligible voters, 543 Lok Sabha constituencies, and elections often spread across 7 phases, the process is uniquely complex. Chunav Mitra AI demystifies this through interactive chat, visual timelines, and structured step-by-step guides — all grounded in ECI guidelines and Indian constitutional law.
+The product is built on Claude (claude-sonnet-4-20250514) via the Anthropic API and delivered as a Progressive Web App (PWA) optimised for low-bandwidth mobile connections common in Tier-2 and Tier-3 cities.
+2.  Problem Statement
+2.1  The Civic Awareness Gap in India
+Despite record voter turnouts, a large portion of the electorate lacks awareness of the procedural underpinnings of Indian elections. Common knowledge gaps include:
+Difference between Lok Sabha and Vidhan Sabha elections
+How to check name on Electoral Roll (Voter List) and obtain EPIC card
+What EVM (Electronic Voting Machine) and VVPAT are, and how they ensure integrity
+Understanding of multi-phase election scheduling and why phases vary by state
+Model Code of Conduct (MCC) — what it prohibits and who it applies to
+How votes are counted, margin of victory declared, and results notified by RO
+Role of Returning Officer, District Election Officer, and Chief Electoral Officer
+NOTA (None of the Above) option — how it works and its effect
+2.2  Weakness of Existing Resources
+Resource
+Strength
+Gap
+ECI website (eci.gov.in)
+Authoritative, official
+Dense legal language; low visual accessibility; limited vernacular support
+Voter Helpline 1950
+Direct human support
+Voice-only; long wait times; no visual guides; not scalable
+News channels / newspapers
+Timely and contextual
+Often partisan framing; election season-only; not explanatory
+WhatsApp forwards
+Widely distributed
+High misinformation risk; no fact-checking; viral distortion
+School civics textbooks
+Structured
+Outdated; inaccessible to adults; no Q&A; not interactive
+3.  Goals & Success Metrics
+3.1  Product Goals
+Provide accurate, ECI-aligned information on the entire Indian election lifecycle
+Support multi-lingual access starting with English and Hindi in v1
+Maintain strict political neutrality — no party, candidate, or ideology promotion
+Optimise for low-bandwidth, entry-level Android smartphones (primary device of Indian voters)
+Enable ground-level civic educators, SVEEP volunteers, and NGOs to use the tool for voter education
+Combat election misinformation by proactively debunking common myths (EVM tampering claims, etc.)
+3.2  Key Results — 12-Month Horizon
+Metric
+Target
+Period
+Priority
+Monthly Active Users (MAU)
+500,000
+Month 6
+P0
+CSAT Score
+≥ 4.4 / 5.0
+Month 3
+P0
+Answer accuracy (ECI-reviewed sample)
+≥ 97%
+Ongoing
+P0
+Hindi query support
+Full parity with English
+Month 4
+P0
+Timeline engagement rate
+≥ 55% of sessions
+Month 6
+P1
+Avg session depth
+≥ 6 turns
+Month 6
+P1
+Partisan-bias incident rate
+< 0.05% of queries
+Ongoing
+P0
+PWA load time on 3G
+< 3 seconds
+Launch
+P0
+4.  User Personas
+Chunav Mitra AI serves a diverse Indian electorate. Five primary personas guide design and content decisions:
+01
+Pahli Baar Voter — "Priya, 18, Pune"
+Just enrolled on the Electoral Roll after turning 18. Needs to understand how to get her EPIC card, where her polling booth is, and what to do on polling day. Mobile-first, Hindi-English bilingual, uses WhatsApp daily.
+02
+Rural Voter — "Ramesh, 52, Uttar Pradesh"
+Votes in every election but has heard rumours about EVM tampering and VVPAT slips. Needs patient, fact-based reassurance in Hindi. Low smartphone literacy; prefers voice-like conversational text over long paragraphs.
+03
+Urban Sceptic — "Kavitha, 34, Bengaluru"
+Educated professional who questions electoral integrity. Wants detailed explanations of safeguards: EVM randomisation, mock polling, counting procedures, EC observers, and dispute resolution via election petitions.
+04
+SVEEP / BLO Volunteer — "Suresh, 29, District Election Office"
+Booth Level Officer or SVEEP (Systematic Voters' Education and Electoral Participation) volunteer. Uses the assistant to create voter education materials, answer field queries, and train micro-level helpers.
+05
+NRI Voter — "Anjali, 41, Dubai"
+Indian citizen overseas who wishes to vote in person when visiting India. Needs clarity on NRI voter registration (Form 6A), constituency assignment, and overseas voting rules under the RPA 1951.
+5.  Product Scope & Feature Set
+5.1  In Scope — Version 1.0
+💬  Core AI Chat Interface
+Conversational Q&A on any aspect of Indian elections (General / State / By-elections)
+Multi-turn dialogue with within-session memory
+3 suggested follow-up chips after each response
+Bilingual: English and Hindi (v1); auto-detect query language and respond in kind
+Hard refusal of party-political opinion queries, candidate comparisons, and polling predictions
+Inline citation of ECI notifications, RPA 1951 sections, and constitutional articles
+🗓️  Interactive Election Timeline
+Visual multi-phase election calendar (election notification → MCC → polling phases → counting → result gazette)
+ECI Schedule of Elections format replicated as interactive timeline nodes
+State-specific timelines for Vidhan Sabha elections (different phase schedules per state)
+Colour-coded phases: Announcement (saffron), MCC Active (navy), Polling Phases (green), Counting (amber), Result (blue)
+Tapping any node opens a contextual AI chat pre-loaded with phase context
+📋  Step-by-Step Indian Election Guides
+Voter Registration — Form 6 (new), Form 6A (NRI), Form 7 (deletion), Form 8 (correction); NVSP portal walkthrough
+EPIC Card (Voter ID) — how to apply, track, and use Aadhaar-Voter ID linkage
+How to Find Your Polling Booth — using Voter Helpline app, SMS 1950, NVSP, and eci.gov.in
+Polling Day Guide — what to bring, EPIC vs alternative ID, EVM operation, VVPAT slip verification
+Understanding EVMs and VVPATs — how machines are randomised, tested, sealed, and audited
+Model Code of Conduct — what is banned, who it applies to, how to report violations
+Vote Counting Process — Returning Officer role, round-wise counting, postal ballots, declaration
+NOTA — how to use it, what happens when NOTA wins most votes
+Election Disputes — election petitions to High Court under RPA 1951 Section 80
+How Parliament is Formed — President's invitation, confidence vote, Cabinet formation
+🛡️  Trust & Safety Features
+Political neutrality guardrails: hard-coded system prompt, multi-party balance requirement
+EVM misinformation module: dedicated myth-busting with ECI technical documentation references
+Confidence level tags on answers: Confirmed by ECI / General Principle / Varies by State
+Escalation to official ECI resources for jurisdiction-specific or time-sensitive queries
+Feedback on each response: helpful / not helpful + optional free text
+Report Violation button: links directly to ECI cVIGIL app for MCC breaches
+5.2  Out of Scope — v1.0
+Election result predictions, exit polls, or opinion poll analysis
+Candidate profile comparisons or party manifesto analysis
+Live counting results on election night (links to ECI results portal and major news portals only)
+Voter registration submission (links to NVSP / Voter Helpline app only)
+Legal advice on election petitions
+Panchayati Raj and municipal elections (planned for v2)
+6.  Core Indian Election Knowledge Domains
+The assistant must have deep, accurate grounding in these specific Indian electoral institutions and processes:
+Constitutional & Legal Framework
+Articles 324–329 of the Constitution of India (Election Commission, delimitation, elections to Parliament and State Legislatures)
+Representation of the People Act, 1950 (electoral rolls, qualifications)
+Representation of the People Act, 1951 (conduct of elections, corrupt practices, election petitions)
+Delimitation Act, 2002 and Delimitation Commission orders
+Conduct of Elections Rules, 1961
+Election Commission of India (ECI) Processes
+Structure: Chief Election Commissioner (CEC) + 2 Election Commissioners; constitutional independence
+Election Schedule — Notification, Last date of nomination, Scrutiny, Withdrawal, Polling dates, Counting date
+Model Code of Conduct (MCC): activated on schedule announcement, covers government, parties, candidates
+SVEEP (Systematic Voters' Education and Electoral Participation) programme
+cVIGIL app for real-time MCC violation reporting
+Voter Helpline 1950 and National Voters' Service Portal (NVSP)
+EVM & VVPAT Technology
+EVM components: Ballot Unit (BU) + Control Unit (CU); standalone, not networked
+VVPAT (Voter Verifiable Paper Audit Trail): 7-second paper slip display per vote
+First Level Check (FLC): EVMs randomised and checked by engineers before deployment
+Mock polling: mandatory before actual polling; results cross-verified
+Sealing and storage of EVMs between polling and counting
+VVPAT slip counting: Supreme Court-mandated random verification
+Polling Day Operations
+Presiding Officer, Polling Officers, Micro Observer, and Central Observer roles
+Valid photo IDs accepted in lieu of EPIC: Aadhaar, Passport, Driving Licence, PAN, MNREGA card, etc.
+Postal Ballot: for service voters, senior citizens (≥85), PwD, essential services
+Tender Vote: when an impersonation is suspected
+Challenged Vote procedure
+Result Declaration & Government Formation
+Round-wise counting: Postal Ballots first, then EVM votes by round per AC/PC segment
+Returning Officer (RO) declares result; files Form 21E with ECI
+Election Commission notifies Gazette; seat becomes officially won
+Lok Sabha: 543 seats; simple majority = 272 seats; President invites largest party/coalition
+Confidence motion in Lok Sabha; Cabinet formation under Article 75
+7.  Key User Flows
+7.1  First-Time Voter Onboarding
+User opens PWA → sees Ashoka Chakra animated splash for 1.5s
+Homepage shows: (a) Start Chatting, (b) Election Timeline, (c) Voter Guides, (d) Check My Booth
+Selecting 'Start Chatting' loads welcome message in detected language (English/Hindi)
+4 starter chips shown: 'How do I register?', 'What is an EVM?', 'Election phases kya hoti hain?', 'NOTA kya hai?'
+After each response, 3 contextual follow-up chips; after 3 turns, Timeline prompt shown
+7.2  EVM Misinformation Debunking Flow
+User types: 'EVMs can be hacked, right?' or similar
+AI detects myth-pattern → activates EVM myth-buster module
+Response: acknowledges concern, explains ECI technical safeguards (no internet, BIS-certified, FLC process)
+Cites Supreme Court judgment (2019 VVPAT verification case) and ECI technical documentation
+Offers: 'Would you like to understand how VVPAT slips are verified?'
+Feedback prompt: Was this explanation helpful?
+7.3  Polling Day Readiness Flow
+User selects 'Polling Day Guide' from Guide Library
+Step 1: Find your polling booth (Voter Helpline App / SMS 'EPIC <voter ID>' to 1950)
+Step 2: Documents to carry (EPIC or any of 12 alternate photo IDs listed)
+Step 3: Reaching the booth, queue process, indelible ink on left index finger
+Step 4: Voting on EVM — confirm VVPAT slip display
+Each step has 'Ask a question about this step' AI chat button
+End of guide: 'Share this guide' button (WhatsApp-native share for Indian users)
+8.  Technical Architecture
+8.1  Technology Stack
+Layer
+Technology
+India-Specific Rationale
+AI Engine
+Anthropic Claude (claude-sonnet-4-20250514)
+Strong multilingual capability; instruction following; safety
+Frontend
+React PWA + Tailwind CSS
+PWA for offline caching; works on Android Go devices
+Backend
+Node.js / Next.js API routes
+Lightweight; streaming responses over slow connections
+Database
+PostgreSQL
+Session storage; feedback; query log for ECI audit
+Hosting
+AWS Mumbai (ap-south-1) region
+Data residency in India; low latency for Indian users
+CDN
+CloudFront + S3 (India edge nodes)
+Fast guide delivery across Tier-2/3 cities
+Analytics
+PostHog self-hosted (India server)
+DPDP Act 2023 compliance; no foreign data transfer
+i18n
+i18next (React)
+English/Hindi v1; regional script support in v2
+8.2  Claude API Integration — India-Specific Configuration
+MODEL
+claude-sonnet-4-20250514 — strong Hindi language understanding; nuanced handling of politically sensitive content
+System prompt: strict neutrality mandate, ECI-aligned factual scope, Hindi/English bilingual instruction
+Dynamic context: current election phase from ECI schedule feed; user's state if provided
+Tool use: web_search enabled to fetch latest ECI press notes, SC judgments, and schedule updates
+Structured JSON output for timeline node data, guide steps, and myth-buster responses
+Max tokens: 1,000 per chat turn; 2,500 for full guide generation
+Rate limiting: 60 requests/minute per IP to prevent abuse during high-traffic election periods
+8.3  Multi-Language Architecture
+Query language detection: Claude identifies Hindi (Devanagari or Romanised) vs English automatically
+Response language mirrors query language — Hindi query gets Hindi response
+Hindi election terminology glossary embedded in system prompt (e.g., Matdata = Voter, Nirvachan = Election, Pratyashi = Candidate)
+v2 roadmap: Tamil, Telugu, Bengali, Marathi, Kannada, Malayalam — aligns with ECI language priority states
+8.4  Neutrality Enforcement Architecture
+Layer 1 — System Prompt: absolute ban on party/candidate references; balanced framing requirements
+Layer 2 — Input Guard: classifier detects party names (BJP, INC, AAP, etc.) and politician names → neutral-framing wrapper applied
+Layer 3 — Output Guard: post-generation scan for partisan sentiment; response withheld if flagged
+Layer 4 — Human Review: flagged responses reviewed within 24 hrs by civic content team; monthly ECI content audit
+Layer 5 — MCC Compliance: during MCC period, additional restrictions aligned with ECI advisories
+9.  UI/UX Design Principles
+9.1  Design System — Bharat-First
+Colour palette: Saffron (#FF6600) for CTAs, Navy (#000080) for authority, India Green (#138808) for success states, white for clarity
+Ashoka Chakra motif used sparingly as a civic trust indicator (not decorative)
+Typography: Noto Sans (supports Devanagari + Latin); generous sizing for readability on small screens
+Touch targets: minimum 48x48dp (Google Material guidance for Android)
+Low-data mode: compress images, lazy-load timeline, text-first rendering
+9.2  Accessibility — Inclusive India
+WCAG 2.1 AA compliance mandatory; target AAA for text contrast given outdoor usage
+Voice input support via Web Speech API (Hindi + English) — critical for lower-literacy users
+Large font option (1.5x text scale) toggled in settings
+Screen reader support with ARIA live regions for chat responses
+Simplified mode: shorter sentences, simpler vocabulary, larger buttons
+9.3  Mobile-First Responsive Design
+Primary breakpoint: 360px (Android Go / entry-level smartphones)
+No horizontal scroll anywhere; single-column chat on mobile
+PWA install prompt: 'Add Chunav Mitra to Home Screen' shown after 2nd visit
+Offline mode: cached guides remain readable without internet; chat requires connectivity
+WhatsApp share integration on every guide and chat response (dominant sharing channel in India)
+10.  Content Strategy & Accuracy
+10.1  Primary Knowledge Sources
+Election Commission of India: eci.gov.in — handbooks, manuals, press releases, FAQs
+Representation of the People Acts 1950 & 1951 — full text (India Code portal)
+Supreme Court of India judgments on electoral matters (judgment portal)
+NVSP portal and Voter Helpline app documentation
+ECI SVEEP materials and voter education publications
+Lok Sabha and Rajya Sabha secretariat procedural documents
+10.2  Editorial Review & ECI Alignment
+AI response → automated neutrality + accuracy checks
+5% random sample → weekly review by civic content team with ECI handbook cross-reference
+User-flagged responses → 24-hour expedited human review
+Pre-election season audit (6 weeks before any scheduled election): full content review
+Quarterly external review by retired IAS Election Officer / electoral law expert
+10.3  EVM Misinformation Strategy
+EVM-related misinformation is India's highest-risk content area. The assistant will:
+Maintain a dedicated EVM Myth-Buster knowledge module updated with every new ECI clarification
+Never engage with 'what if EVMs were rigged' hypotheticals — redirects to documented safeguards
+Proactively cite Supreme Court orders (especially the 2019 Chandrababu Naidu case on VVPAT)
+Recommend ECI's 'Know Your EVM' microsite for users wanting deeper technical verification
+11.  Delivery Milestones & Timeline
+Phase
+Duration
+Deliverables
+Team
+Discovery
+Weeks 1–2
+Field interviews (Tier-1 + Tier-2 cities), ECI content partnership outreach, persona finalisation
+PM + UX Research
+Design
+Weeks 3–5
+Hindi/English wireframes, mobile-first hi-fi mockups, Devanagari typography system, WCAG audit
+UX Design + Content
+Alpha Build
+Weeks 6–11
+Chat MVP (EN+HI), EVM myth-buster module, 5 guides, ECI timeline v1, system prompt v1
+Engineering + Content
+Beta (Closed)
+Weeks 12–15
+All v1 guides, full timeline, safety layers, 1,000-user closed beta across 5 states, cVIGIL integration
+Full team
+ECI Review
+Weeks 16–17
+Content accuracy sign-off with ECI education division; legal review (RPA compliance)
+PM + Legal + ECI
+Public Launch
+Week 18
+v1.0 live, SVEEP partnership activation, press release, BLO training kit, WhatsApp Business integration
+PM + Marketing
+12.  Risks & Mitigations
+Risk
+Likelihood
+Impact
+Mitigation
+AI produces partisan content during election season
+Medium
+Critical
+5-layer neutrality system; MCC-period lockdown mode; 24-hr human review SLA
+EVM misinformation amplification by bad actors
+High
+Critical
+Dedicated myth-buster module; hard refusal of hypothetical tampering queries; ECI citation on every EVM response
+Hindi translation errors in electoral terminology
+Medium
+High
+Native Hindi electoral expert reviewer; glossary embedded in system prompt; user correction feedback loop
+Traffic surge on polling day / result day
+Very High
+Medium
+AWS auto-scaling; pre-cached static guides; request queue with graceful degradation
+ECI schedule or rule changes post-deployment
+Medium
+High
+web_search tool grounding; ECI RSS/press release subscription; weekly content refresh cycle
+DPDP Act 2023 data compliance
+Low
+High
+Data residency in AWS Mumbai; no PII stored; anonymised query logs; privacy policy reviewed by counsel
+13.  Regulatory & Compliance Considerations
+13.1  Election Commission of India
+Product must not violate the Model Code of Conduct — no political advertising or party promotion
+Any ECI logo or branding requires written permission from ECI
+During election period (MCC active), product subject to ECI's IT cell advisories
+Recommended: formal MOU with ECI's Voter Education Division for content endorsement
+13.2  Digital Personal Data Protection Act, 2023 (DPDP Act)
+No personal voter data (EPIC number, Aadhaar, address) stored or processed
+Chat logs anonymised; retained max 30 days for quality review, then deleted
+Clear consent notice on first launch; no dark patterns
+Designated Data Protection Officer (DPO) appointed before launch
+13.3  IT Act, 2000 & Intermediary Guidelines 2021
+Platform qualifies as intermediary; Grievance Officer must be appointed (Indian resident)
+Content takedown mechanism for flagged responses within 36-hour window
+Transparency report published biannually on content actions
+14.  Future Roadmap (v2 and Beyond)
+Version
+Timeline
+Features
+v1.1
+Month 5
+Tamil and Telugu language support; Panchayati Raj election guides; Rajya Sabha election explainer
+v1.2
+Month 7
+Bengali and Marathi support; State-specific Vidhan Sabha guides for Maharashtra, West Bengal, Tamil Nadu
+v2.0
+Month 10
+Voice-first interface (Hindi speech-to-text); Offline-first full mode; Booth-level officer dashboard; Integration with Voter Helpline 1950 escalation
+v2.1
+Month 12
+WhatsApp chatbot channel (via Meta Business API); ASHA/Anganwadi worker lite version; Integration with cVIGIL app for MCC reporting
+v3.0
+Year 2
+All 22 scheduled languages; Municipal / local body election guides; AI-powered Voter ID status checker; ECI API partnership
+15.  Appendix — Sample Conversation Flows
+Sample A — Pahli Baar Voter (Hindi)
+👤 User
+Main pehli baar vote karna chahti hoon. Kaise register karein?
+🤖 Chunav Mitra
+Bahut achha! Voter List mein naam daalna bahut aasaan hai. Aap Form 6 bharen — yeh NVSP portal (nvsp.in) par online milega, ya aapke najdeeki BLO (Booth Level Officer) ke paas offline. Aapko chahiye: age proof (18+), address proof, aur ek photo. Aadhaar se bhi apply kar sakte hain. Kya aap online ya offline apply karna chahti hain?
+Sample B — EVM Sceptic (English)
+👤 User
+I've heard EVMs are easily hacked. WhatsApp videos show it can be done.
+🤖 Chunav Mitra
+This is a very common concern. Here are the technical facts from ECI documentation: EVMs are standalone machines — they have no Wi-Fi, Bluetooth, or internet connection, so remote hacking is physically impossible. Before every election, they go through a First Level Check by BEL/ECIL engineers and a mock poll. The VVPAT displays a paper slip confirming your vote. The Supreme Court in 2019 upheld EVM integrity and ordered random VVPAT verification in every constituency. Would you like to understand how the VVPAT slip verification process works?
+Sample C — NRI Voter
+👤 User
+I'm an Indian citizen living in the UAE. Can I vote from abroad?
+🤖 Chunav Mitra
+Yes! As per the Representation of the People (Amendment) Act 2010, NRI voters can register using Form 6A on the NVSP portal. You are enrolled in the constituency of your address in your Indian passport. Currently, NRI voters must be physically present in India on polling day to vote — there is no postal or e-voting option for NRIs yet. The Government has discussed proxy voting, but it is not law as of now. Want me to walk you through the Form 6A registration steps?
+🇮🇳  Chunav Mitra AI  —  Har Vote Maayne Rakhta Hai
+Every Vote Counts  |  Built for Bharat  |  Powered by Anthropic Claude
+Queries: chunavmitra@example.in  |  ECI Helpline: 1950

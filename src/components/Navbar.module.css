@@ -1,0 +1,97 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0,0,128,0.06);
+}
+.headerInner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+}
+.logoIcon { font-size: 28px; }
+.logoTitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.2;
+}
+.logoSubtitle {
+  font-size: 0.72rem;
+  color: var(--saffron-dark);
+  font-weight: 500;
+}
+.headerBadge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--india-green);
+  background: rgba(19,136,8,0.08);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+.liveDot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--india-green);
+  animation: pulse 2s infinite;
+}
+
+/* Bottom Nav */
+.bottomNav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-around;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(0,0,128,0.06);
+  padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+}
+.navItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 16px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--medium-gray);
+  font-size: 0.7rem;
+  font-weight: 600;
+  transition: all 0.2s;
+  min-width: 64px;
+  min-height: 48px;
+  justify-content: center;
+}
+.navItem:hover { color: var(--navy); }
+.navItemActive {
+  color: var(--saffron);
+  background: rgba(255,102,0,0.06);
+}
+.navIcon { font-size: 1.3rem; }
+.navLabel { letter-spacing: 0.02em; }
+
+@media (min-width: 769px) {
+  .bottomNav { display: none; }
+  .headerInner { padding: 14px 24px; }
+}
