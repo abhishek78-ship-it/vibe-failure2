@@ -1,0 +1,24 @@
+### Gemini REST API Test
+# Requires REST Client extension for VS Code or can be used as a reference
+
+@apiKey = {{$dotenv GEMINI_API_KEY}}
+@model = gemini-3-flash-preview
+
+POST https://generativelanguage.googleapis.com/v1beta/models/{{model}}:generateContent
+Content-Type: application/json
+x-goog-api-key: {{apiKey}}
+
+{
+  "contents": [
+    {
+      "parts": [
+        {
+          "text": "Explain how AI works in a few words"
+        }
+      ]
+    }
+  ],
+  "generationConfig": {
+    "temperature": 0.2
+  }
+}

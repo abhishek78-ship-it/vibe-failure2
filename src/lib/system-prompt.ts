@@ -70,4 +70,4 @@ export const RATE_LIMIT = {
 };
 
 export const MAX_TOKENS = 1000;
-export const MODEL = 'claude-sonnet-4-20250514';
+export const MODEL = 'gemini-3-flash-preview';

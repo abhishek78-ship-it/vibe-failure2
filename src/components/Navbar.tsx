@@ -4,7 +4,8 @@ import Link from 'next/link';
 import styles from './Navbar.module.css';
 
 const NAV_ITEMS = [
-  { href: '/', label: 'Chat', labelHi: 'चैट', icon: '💬' },
+  { href: '/', label: 'Home', labelHi: 'होम', icon: '🏠' },
+  { href: '/chat', label: 'Chat', labelHi: 'चैट', icon: '💬' },
   { href: '/timeline', label: 'Timeline', labelHi: 'टाइमलाइन', icon: '🗓️' },
   { href: '/guides', label: 'Guides', labelHi: 'गाइड', icon: '📋' },
 ];

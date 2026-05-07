@@ -31,29 +31,38 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Messages are required.' }, { status: 400 });
     }
 
-    const apiKey = process.env.ANTHROPIC_API_KEY;
+    const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) {
       return NextResponse.json({ error: 'API key not configured.' }, { status: 500 });
     }
 
-    const response = await fetch('https://api.anthropic.com/v1/messages', {
+    // Convert message format to Gemini's expected format
+    const geminiMessages = messages.map(msg => ({
+      role: msg.role === 'assistant' ? 'model' : 'user',
+      parts: [{ text: msg.content }]
+    }));
+
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-api-key': apiKey,
-        'anthropic-version': '2023-06-01',
+        'x-goog-api-key': apiKey,
       },
       body: JSON.stringify({
-        model: MODEL,
-        max_tokens: MAX_TOKENS,
-        system: SYSTEM_PROMPT,
-        messages: messages.slice(-20), // Keep last 20 messages for context
+        contents: geminiMessages,
+        systemInstruction: {
+          parts: [{ text: SYSTEM_PROMPT }]
+        },
+        generationConfig: {
+          temperature: 0.2,
+          maxOutputTokens: MAX_TOKENS,
+        }
       }),
     });
 
     if (!response.ok) {
       const errorData = await response.text();
-      console.error('Anthropic API error:', errorData);
+      console.error('Gemini API error:', errorData);
       return NextResponse.json(
         { error: 'AI service temporarily unavailable. Please try again.' },
         { status: 502 }
@@ -61,11 +70,11 @@ export async function POST(request: NextRequest) {
     }
 
     const data = await response.json();
-    const assistantMessage = data.content?.[0]?.text || 'I apologize, I could not generate a response. Please try again.';
+    const assistantMessage = data.candidates?.[0]?.content?.parts?.[0]?.text || 'I apologize, I could not generate a response. Please try again.';
 
     // Extract followups if present
     let followups: string[] = [];
-    const followupMatch = assistantMessage.match(/\{"followups":\s*\[.*?\]\}/s);
+    const followupMatch = assistantMessage.match(/\{"followups":\s*\[[\s\S]*?\]\}/);
     if (followupMatch) {
       try {
         const parsed = JSON.parse(followupMatch[0]);
@@ -76,7 +85,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Clean the message of the followup JSON
-    const cleanMessage = assistantMessage.replace(/\{"followups":\s*\[.*?\]\}/s, '').trim();
+    const cleanMessage = assistantMessage.replace(/\{"followups":\s*\[[\s\S]*?\]\}/, '').trim();
 
     // Detect confidence tag
     let confidence = 'General Principle';
